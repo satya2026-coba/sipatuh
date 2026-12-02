@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Pemantauan Kepatuhan PBJT 2026</title>
+<style>
+:root{--green:#176b52;--orange:#ef8b28;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(115deg,#145b49,#218568);color:white;padding:25px max(20px,calc((100% - 1400px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{margin:0 0 5px;font-size:25px}header p{margin:0;color:#d9f4e9}
+.sync{display:flex;align-items:center;gap:8px;background:#ffffff1f;padding:8px 13px;border-radius:20px;font-size:12.5px}
+.dot{width:9px;height:9px;border-radius:50%;background:#facc15}.sync.ok .dot{background:#4ade80}.sync.err .dot{background:#f87171}
+main{max-width:1400px;margin:22px auto;padding:0 18px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.card{background:white;border:1px solid var(--line);border-radius:12px;padding:15px 17px;box-shadow:0 2px 8px #0f172a08}
+.card small{color:var(--muted);display:block}.num{font-size:26px;font-weight:750;margin-top:4px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;background:white;padding:14px;border:1px solid var(--line);border-radius:12px 12px 0 0}
+input,select,button,textarea{font:inherit;border:1px solid #cbd5e1;border-radius:8px;padding:9px 11px;background:white;color:var(--ink)}
+input{flex:1;min-width:220px}select{min-width:180px}button{cursor:pointer;font-weight:650}
+button.primary{background:var(--orange);border-color:var(--orange);color:#fff}button:hover{filter:brightness(.97)}button:disabled{opacity:.5;cursor:default}
+.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px}
+table{border-collapse:collapse;width:100%;min-width:1100px}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f8fafc;color:#475569;font-size:12px;position:sticky;top:0;z-index:1;white-space:nowrap}
+td.name{font-weight:700;min-width:190px}td.name a{color:var(--green);cursor:pointer;text-decoration:none}td.name a:hover{text-decoration:underline}
+td.address{min-width:230px;color:#475569}
+td select{min-width:190px;padding:7px;font-size:13px}
+.tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#eef2ff;color:#475569;white-space:nowrap}
+.status-belum{background:#fff7ed;color:#9a3412}.status-tidak{background:#fee2e2;color:#991b1b}.status-sudah{background:#dcfce7;color:#166534}.status-respon{background:#fef3c7;color:#92400e}.status-laporan{background:#dbeafe;color:#1e40af}
+.kp-sudah,.kp-penuh{background:#dcfce7;color:#166534}.kp-belum{background:#ffedd5;color:#9a3412}.kp-aktif{background:#e2e8f0;color:#475569}.kp-sebagian{background:#fef3c7;color:#92400e}.kp-tidak{background:#fee2e2;color:#991b1b}
+#monthCards .card{border-left:4px solid var(--orange)}
+.upd{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.note-ico{font-size:11px;color:var(--muted)}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px;color:var(--muted);flex-wrap:wrap}
+.pager{display:flex;gap:7px;align-items:center}.pager button{padding:7px 11px}
+.note{font-size:12px;color:var(--muted);margin:12px 2px}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.modal{position:fixed;inset:0;background:#0f172a80;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.open{display:flex}
+.box{background:white;border-radius:14px;max-width:620px;width:100%;max-height:92vh;overflow:auto;padding:20px 22px}
+.box h2{margin:0 0 2px;font-size:18px}.box .sub{color:var(--muted);font-size:12.5px;margin-bottom:12px}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 14px}
+.m{border-radius:8px;padding:6px 4px;text-align:center;font-size:11px;font-weight:700;background:#f1f5f9;color:#64748b}
+.m small{display:block;font-weight:500;font-size:9.5px}
+.m.ok{background:#dcfce7;color:#166534}.m.no{background:#ffedd5;color:#9a3412}
+.box label{display:block;font-size:12px;font-weight:700;color:#475569;margin:10px 0 4px}
+.box select,.box textarea{width:100%}textarea{min-height:80px;resize:vertical}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+footer{background:#868b94;color:#d5f5e3;padding:22px max(20px,calc((100% - 1400px)/2));font-size:16px;line-height:1.6;margin-top:10px}
+footer a{color:#d5f5e3;text-decoration:none}footer a:hover{text-decoration:underline}
+footer .author{color:#34d399;font-weight:500}
+@media(max-width:750px){.cards{grid-template-columns:repeat(2,1fr)}header h1{font-size:20px}.toolbar>*{width:100%}.months{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<header>
+ <div><h1>SIPATUH</h1><p>Sistem Informasi Pengingat dan Pemantauan Kepatuhan Pajak</p></div>
+ <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="sync" id="sync"><span class="dot"></span><span id="syncText">Menghubungkan ke Google Sheet…</span></div><button id="logout" style="background:#ffffff1f;color:#fff;border-color:#ffffff55;padding:7px 12px">Keluar</button></div>
+</header>
+<main>
+<section class="cards">
+<div class="card"><small>Total Wajib Pajak</small><div class="num" id="total">0</div></div>
+<div class="card"><small>Belum Dihubungi</small><div class="num" id="belum">0</div></div>
+<div class="card"><small>Sudah Dihubungi</small><div class="num" id="sudah">0</div></div>
+<div class="card"><small>Sudah Kirim Laporan</small><div class="num" id="laporan">0</div></div>
+</section>
+<section class="cards" id="monthCards" style="display:none">
+<div class="card"><small id="mcTitle">Sudah Lapor</small><div class="num" id="mcSudah">0</div></div>
+<div class="card"><small>Belum Lapor</small><div class="num" id="mcBelum">0</div></div>
+<div class="card"><small>Belum Aktif</small><div class="num" id="mcAktif">0</div></div>
+<div class="card"><small>Persentase Sudah Lapor (dari yang aktif)</small><div class="num" id="mcPct">0%</div></div>
+</section>
+<section class="toolbar">
+<input id="search" placeholder="Cari nama usaha, alamat, NPWPD, atau jenis pajak...">
+<select id="filterBulan" title="Pilih bulan untuk melihat status kepatuhan per bulan"><option value="">Semua bulan (ringkasan)</option></select>
+<select id="filterStatus"><option value="">Semua status komunikasi</option></select>
+<select id="filterKepatuhan"><option value="">Semua status kepatuhan</option></select>
+<select id="pageSize"><option>25</option><option>50</option><option>100</option><option>200</option></select>
+<button id="refresh">Muat ulang</button>
+<button class="primary" id="export">Ekspor CSV</button>
+<button id="reset">Reset status komunikasi</button>
+</section>
+<div class="tablewrap"><table><thead><tr>
+<th>No</th><th>Nama Usaha</th><th>Jenis Pajak</th><th>Alamat</th><th>NPWPD</th><th id="thKp">Status Kepatuhan</th><th>Status Komunikasi</th>
+</tr></thead><tbody id="tbody"><tr><td colspan="7" class="empty">Memuat data dari Google Sheet…</td></tr></tbody></table></div>
+<div class="bottom"><span id="info"></span><div class="pager"><button id="prev">Sebelumnya</button><span id="page"></span><button id="next">Berikutnya</button></div></div>
+<p class="note">Berorientasi pada peningkatan kepatuhan Wajib Pajak melalui layanan call center, edukasi, imbauan, dan pengingat kewajiban perpajakan PBJT</p>
+</main>
+<footer>
+ Developed with <span aria-label="cinta">💖</span> by <a class="author" id="ftAuthor" href="#">Putu Satya</a> |
+ <a id="ftPrivacy" href="#">Privacy Policy</a> · <a id="ftTerms" href="#">Terms of Service</a>
+</footer>
+
+<div class="modal" id="login"><div class="box" style="max-width:400px">
+ <h2>Masuk</h2><div class="sub">Masukkan nama petugas dan kode akses dari admin.</div>
+ <label for="lUser">Nama petugas</label><input id="lUser" style="width:100%" maxlength="60" autocomplete="name">
+ <label for="lCode">Kode akses</label><input id="lCode" type="password" style="width:100%" autocomplete="current-password">
+ <div id="loginMsg" style="color:#b91c1c;font-size:12.5px;min-height:18px;margin-top:8px"></div>
+ <div class="actions"><button class="primary" id="lGo">Masuk</button></div>
+</div></div>
+
+<div class="modal" id="modal"><div class="box">
+ <h2 id="mNama"></h2><div class="sub" id="mSub"></div>
+ <div class="months" id="mMonths"></div>
+ <label for="mStatus">Status komunikasi</label><select id="mStatus"></select>
+ <label for="mCatatan">Catatan</label><textarea id="mCatatan" maxlength="1000" placeholder="Contoh: dihubungi via WhatsApp 2/12, akan lapor minggu depan"></textarea>
+ <div class="actions"><button id="mClose">Tutup</button><button class="primary" id="mSave">Simpan</button></div>
+</div></div>
+
+<script src="config.js"></script>
+<script>
+let DATA=[],OPTIONS=[],MONTHS=[],byNo={},page=1,pending=0,filled=false,current=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cls=s=>s==="Belum dihubungi"?"status-belum":s==="Tidak bisa dihubungi"?"status-tidak":s==="Sudah dihubungi"?"status-sudah":s==="Belum respon"?"status-respon":"status-laporan";
+const NA="BELUM AKTIF";
+const norm=v=>{v=String(v||"").trim().toUpperCase();return(!v||v==="—"||v==="-")?NA:v};
+function overall(r){
+ if(r.kepatuhan)return String(r.kepatuhan).trim().toUpperCase();
+ const v=r.bulan.map(norm),s=v.includes("SUDAH LAPOR"),b=v.includes("BELUM LAPOR");
+ return s&&b?"PATUH SEBAGIAN":s?"PATUH PENUH":b?"TIDAK PERNAH LAPOR":NA;
+}
+function kp(r){const m=$("filterBulan").value;return m===""?overall(r):norm(r.bulan[MONTHS.indexOf(m)])}
+const kpCls=s=>({"SUDAH LAPOR":"kp-sudah","BELUM LAPOR":"kp-belum","BELUM AKTIF":"kp-aktif","PATUH PENUH":"kp-penuh","PATUH SEBAGIAN":"kp-sebagian","TIDAK PERNAH LAPOR":"kp-tidak"}[s]||"");
+function fillKepatuhan(){
+ const sel=$("filterKepatuhan"),old=sel.value,m=$("filterBulan").value;
+ const list=m?["SUDAH LAPOR","BELUM LAPOR","BELUM AKTIF"]:[...new Set(DATA.map(overall))].sort();
+ sel.innerHTML='<option value="">Semua status kepatuhan</option>';
+ list.forEach(s=>sel.add(new Option(s,s)));
+ sel.value=list.includes(old)?old:"";
+}
+function setSync(state,msg){$("sync").className="sync "+state;$("syncText").textContent=msg}
+(function(){const c=window.APP_CONFIG||{};
+ [["ftAuthor","AUTHOR_URL"],["ftPrivacy","PRIVACY_URL"],["ftTerms","TERMS_URL"]].forEach(([id,k])=>{
+  const a=document.getElementById(id);if(c[k]){a.href=c[k];a.target="_blank";a.rel="noopener"}
+ });
+})();
+const API_URL=(window.APP_CONFIG&&window.APP_CONFIG.API_URL)||"";
+const store={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+function showLogin(msg){
+ $("loginMsg").textContent=msg||"";$("lUser").value=store.get("pbjt_user");$("lCode").value="";
+ $("refresh").disabled=false;$("login").classList.add("open");setSync("err","Perlu kode akses");setTimeout(()=>$("lCode").focus(),50);
+}
+async function api(action,args){
+ let res;
+ try{
+  res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+   body:JSON.stringify({action,args,code:store.get("pbjt_code"),user:store.get("pbjt_user")})});
+ }catch(e){throw new Error("Tidak dapat terhubung ke Apps Script. Periksa API_URL di config.js dan pastikan deployment diatur 'Siapa saja' (anonim).")}
+ let j;
+ try{j=await res.json()}catch(e){throw new Error("Respons bukan JSON. Pastikan deployment Apps Script diatur 'Yang memiliki akses: Siapa saja'.")}
+ if(!j.ok){const err=new Error(j.error||"Terjadi kesalahan");err.auth=!!j.auth;throw err}
+ return j.data;
+}
+function run(fn,ok,fail,...args){
+ if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL)){fail(new Error("API_URL belum diisi. Edit file config.js lalu tempel URL aplikasi web Apps Script."));return}
+ if(!store.get("pbjt_code")){showLogin();return}
+ api(fn,args).then(ok).catch(err=>{
+  if(err.auth){store.del("pbjt_code");pending=0;showLogin(err.message);return}
+  fail(err);
+ });
+}
+function load(){
+ setSync("","Memuat dari Google Sheet…");$("refresh").disabled=true;
+ run("getData",res=>{
+  DATA=res.rows;OPTIONS=res.options;MONTHS=res.months;byNo={};DATA.forEach(r=>byNo[r.no]=r);
+  if(!filled){fillFilters();filled=true}
+  fillKepatuhan();
+  render();$("refresh").disabled=false;setSync("ok","Terhubung · diperbarui "+res.time);
+ },err=>{
+  $("refresh").disabled=false;setSync("err","Gagal memuat data");
+  $("tbody").innerHTML=`<tr><td colspan="7" class="empty">Gagal memuat data: ${esc(err.message||err)}</td></tr>`;
+ });
+}
+function fillFilters(){
+ MONTHS.forEach(m=>$("filterBulan").add(new Option(m,m)));
+ OPTIONS.forEach(s=>{$("filterStatus").add(new Option(s,s));$("mStatus").add(new Option(s,s))});
+}
+function filtered(){
+ const q=$("search").value.toLowerCase().trim(),st=$("filterStatus").value,kf=$("filterKepatuhan").value;
+ return DATA.filter(r=>{
+  const hay=[r.nama,r.alamat,r.npwpd,r.jenis].join(" ").toLowerCase();
+  return(!q||hay.includes(q))&&(!st||r.komunikasi===st)&&(!kf||kp(r)===kf);
+ });
+}
+const fmt=n=>n.toLocaleString("id-ID");
+function updateCards(){
+ const c=s=>DATA.filter(r=>r.komunikasi===s).length;
+ $("total").textContent=fmt(DATA.length);$("belum").textContent=fmt(c("Belum dihubungi"));
+ $("sudah").textContent=fmt(c("Sudah dihubungi"));$("laporan").textContent=fmt(c("Sudah kirim laporan"));
+}
+function updateMonthCards(){
+ const m=$("filterBulan").value,box=$("monthCards");
+ $("thKp").textContent=m?"Status Kepatuhan · "+m:"Status Kepatuhan";
+ if(!m){box.style.display="none";return}
+ const v=DATA.map(r=>norm(r.bulan[MONTHS.indexOf(m)])),c=s=>v.filter(x=>x===s).length;
+ const su=c("SUDAH LAPOR"),be=c("BELUM LAPOR"),ak=c(NA);
+ $("mcTitle").textContent="Sudah Lapor · "+m;$("mcSudah").textContent=fmt(su);$("mcBelum").textContent=fmt(be);$("mcAktif").textContent=fmt(ak);
+ $("mcPct").textContent=(su+be?(su/(su+be)*100).toFixed(1).replace(".",","):"0")+"%";box.style.display="";
+}
+function render(){
+ updateCards();updateMonthCards();
+ const rows=filtered(),size=+$("pageSize").value,pages=Math.max(1,Math.ceil(rows.length/size));
+ page=Math.min(page,pages);const start=(page-1)*size,view=rows.slice(start,start+size);
+ $("tbody").innerHTML=view.length?view.map(r=>`<tr>
+  <td>${esc(r.no)}</td>
+  <td class="name"><a data-detail="${esc(r.no)}">${esc(r.nama)}</a>${r.catatan?' <span class="note-ico" title="'+esc(r.catatan)+'">📝</span>':""}</td>
+  <td>${esc(r.jenis)}</td><td class="address">${esc(r.alamat)}</td><td>${esc(r.npwpd)}</td>
+  <td><span class="tag ${kpCls(kp(r))}">${esc(kp(r))}</span></td>
+  <td><select aria-label="Status komunikasi ${esc(r.nama)}" data-no="${esc(r.no)}" class="${cls(r.komunikasi)}">${OPTIONS.map(o=>`<option ${o===r.komunikasi?"selected":""}>${o}</option>`).join("")}</select>${r.diperbarui?`<span class="upd">${esc(r.diperbarui)}</span>`:""}</td></tr>`).join("")
+  :`<tr><td colspan="7" class="empty">Tidak ada data yang cocok.</td></tr>`;
+ $("info").textContent=`Menampilkan ${rows.length?start+1:0}–${Math.min(start+size,rows.length)} dari ${fmt(rows.length)} data`;
+ $("page").textContent=`Halaman ${page} / ${pages}`;$("prev").disabled=page===1;$("next").disabled=page===pages;
+}
+function save(no,status,catatan,done){
+ const r=byNo[no],prev={k:r.komunikasi,c:r.catatan,d:r.diperbarui};
+ r.komunikasi=status;if(catatan!==undefined)r.catatan=catatan;
+ pending++;setSync("","Menyimpan ke Google Sheet…");render();
+ run("updateStatus",res=>{
+  pending--;r.diperbarui=res.diperbarui;render();
+  setSync(pending?"":"ok",pending?"Menyimpan…":"Tersimpan · "+res.diperbarui);if(done)done(true);
+ },err=>{
+  pending--;r.komunikasi=prev.k;r.catatan=prev.c;r.diperbarui=prev.d;render();
+  setSync("err","Gagal menyimpan");alert("Perubahan gagal disimpan: "+(err.message||err));if(done)done(false);
+ },no,status,catatan);
+}
+$("tbody").addEventListener("change",e=>{if(e.target.matches("select[data-no]"))save(e.target.dataset.no,e.target.value)});
+$("tbody").addEventListener("click",e=>{const a=e.target.closest("[data-detail]");if(a)openDetail(a.dataset.detail)});
+function openDetail(no){
+ const r=byNo[no];if(!r)return;current=no;
+ $("mNama").textContent=r.nama;$("mSub").textContent=`${r.jenis} · NPWPD ${r.npwpd} · ${overall(r)}`;
+ $("mMonths").innerHTML=MONTHS.map((m,i)=>{const v=norm(r.bulan[i]);return `<div class="m ${v==="SUDAH LAPOR"?"ok":v==="BELUM LAPOR"?"no":""}">${m}<small>${v==="SUDAH LAPOR"?"Sudah lapor":v==="BELUM LAPOR"?"Belum lapor":"Belum aktif"}</small></div>`}).join("");
+ $("mStatus").value=r.komunikasi;$("mCatatan").value=r.catatan||"";$("modal").classList.add("open");
+}
+const closeModal=()=>{$("modal").classList.remove("open");current=null};
+$("mClose").onclick=closeModal;$("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+$("mSave").onclick=()=>{const no=current;$("mSave").disabled=true;save(no,$("mStatus").value,$("mCatatan").value,ok=>{$("mSave").disabled=false;if(ok)closeModal()})};
+$("filterBulan").addEventListener("change",()=>{page=1;fillKepatuhan();render()});
+["search","filterStatus","filterKepatuhan","pageSize"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",()=>{page=1;render()}));
+$("prev").onclick=()=>{page--;render()};$("next").onclick=()=>{page++;render()};
+$("refresh").onclick=load;
+$("reset").onclick=()=>{
+ if(!confirm("Kembalikan SELURUH status komunikasi menjadi Belum dihubungi? Ini memengaruhi semua pengguna."))return;
+ setSync("","Mereset…");
+ run("resetAll",()=>load(),err=>{setSync("err","Gagal reset");alert(err.message||err)});
+};
+$("export").onclick=()=>{
+ const cols=["NO","JENIS PAJAK","NAMA USAHA","ALAMAT","NPWPD",...MONTHS,"STATUS KEPATUHAN","STATUS KOMUNIKASI","CATATAN","DIPERBARUI"];
+ const csv=[cols,...DATA.map(r=>[r.no,r.jenis,r.nama,r.alamat,r.npwpd,...r.bulan,overall(r),r.komunikasi,r.catatan,r.diperbarui])]
+  .map(row=>row.map(v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const a=document.createElement("a"),url=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
+ a.href=url;a.download="Pemantauan_Kepatuhan_PBJT_2026.csv";a.click();URL.revokeObjectURL(url);
+};
+// muat ulang otomatis tiap 2 menit agar perubahan pengguna lain terlihat
+setInterval(()=>{if(!pending&&!current&&!document.hidden)load()},120000);
+$("lGo").onclick=()=>{
+ const c=$("lCode").value.trim();if(!c){$("loginMsg").textContent="Kode akses wajib diisi.";return}
+ store.set("pbjt_code",c);store.set("pbjt_user",$("lUser").value.trim());$("login").classList.remove("open");load();
+};
+$("lCode").addEventListener("keydown",e=>{if(e.key==="Enter")$("lGo").click()});
+$("logout").onclick=()=>{store.del("pbjt_code");DATA=[];byNo={};render();showLogin()};
+load();
+</script></body></html>
