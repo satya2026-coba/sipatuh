@@ -147,10 +147,16 @@ async function api(action,args){
  if(!j.ok){const err=new Error(j.error||"Terjadi kesalahan");err.auth=!!j.auth;throw err}
  return j.data;
 }
+let saveChain=Promise.resolve();
+function apiQueued(action,args){
+ const p=saveChain.then(()=>api(action,args));
+ saveChain=p.catch(()=>{});
+ return p;
+}
 function run(fn,ok,fail,...args){
  if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL)){fail(new Error("API_URL belum diisi. Edit file config.js lalu tempel URL aplikasi web Apps Script."));return}
  if(!store.get("pbjt_code")){showLogin();return}
- api(fn,args).then(ok).catch(err=>{
+ (fn==="updateStatus"?apiQueued:api)(fn,args).then(ok).catch(err=>{
   if(err.auth){store.del("pbjt_code");pending=0;showLogin(err.message);return}
   fail(err);
  });
