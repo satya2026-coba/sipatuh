@@ -1,64 +1,200 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sistem Informasi Pengingat dan Pemantauan Kepatuhan Pajak</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%23f0a020'/%3E%3Cg transform='translate(8 7) scale(1.33)' fill='none' stroke='%230c3b2d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 14v-2a9 9 0 0 1 18 0v2'/%3E%3Cpath d='M21 14v3a2 2 0 0 1-2 2h-2v-6h2a2 2 0 0 1 2 2z'/%3E%3Cpath d='M3 14v3a2 2 0 0 0 2 2h2v-6H5a2 2 0 0 0-2 2z'/%3E%3Cpath d='M19 19c0 1.5-2 2.5-5 2.5'/%3E%3C/g%3E%3C/svg%3E">
+<title>SIPATUH · Pemantauan Kepatuhan Pajak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--green:#176b52;--orange:#ef8b28;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7f6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
-header{background:linear-gradient(115deg,#145b49,#218568);color:white;padding:25px max(20px,calc((100% - 1400px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-header h1{margin:0 0 5px;font-size:25px}header p{margin:0;color:#d9f4e9}
-.sync{display:flex;align-items:center;gap:8px;background:#ffffff1f;padding:8px 13px;border-radius:20px;font-size:12.5px}
-.dot{width:9px;height:9px;border-radius:50%;background:#facc15}.sync.ok .dot{background:#4ade80}.sync.err .dot{background:#f87171}
-main{max-width:1400px;margin:22px auto;padding:0 18px}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.card{background:white;border:1px solid var(--line);border-radius:12px;padding:15px 17px;box-shadow:0 2px 8px #0f172a08}
-.card small{color:var(--muted);display:block}.num{font-size:26px;font-weight:750;margin-top:4px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;background:white;padding:14px;border:1px solid var(--line);border-radius:12px 12px 0 0}
-input,select,button,textarea{font:inherit;border:1px solid #cbd5e1;border-radius:8px;padding:9px 11px;background:white;color:var(--ink)}
-input{flex:1;min-width:220px}select{min-width:180px}button{cursor:pointer;font-weight:650}
-button.primary{background:var(--orange);border-color:var(--orange);color:#fff}button:hover{filter:brightness(.97)}button:disabled{opacity:.5;cursor:default}
-.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px}
-table{border-collapse:collapse;width:100%;min-width:1100px}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{background:#f8fafc;color:#475569;font-size:12px;position:sticky;top:0;z-index:1;white-space:nowrap}
-td.name{font-weight:700;min-width:190px}td.name a{color:var(--green);cursor:pointer;text-decoration:none}td.name a:hover{text-decoration:underline}
-td.address{min-width:230px;color:#475569}
-td select{min-width:190px;padding:7px;font-size:13px}
-.tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#eef2ff;color:#475569;white-space:nowrap}
-.status-belum{background:#fff7ed;color:#9a3412}.status-tidak{background:#fee2e2;color:#991b1b}.status-sudah{background:#dcfce7;color:#166534}.status-respon{background:#fef3c7;color:#92400e}.status-laporan{background:#dbeafe;color:#1e40af}
-.kp-sudah,.kp-penuh{background:#dcfce7;color:#166534}.kp-belum{background:#ffedd5;color:#9a3412}.kp-aktif{background:#e2e8f0;color:#475569}.kp-sebagian{background:#fef3c7;color:#92400e}.kp-tidak{background:#fee2e2;color:#991b1b}
-#monthCards .card{border-left:4px solid var(--orange)}
-.upd{display:block;font-size:11px;color:var(--muted);margin-top:3px}
-.note-ico{font-size:11px;color:var(--muted)}
-.bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px;color:var(--muted);flex-wrap:wrap}
-.pager{display:flex;gap:7px;align-items:center}.pager button{padding:7px 11px}
-.note{font-size:12px;color:var(--muted);margin:12px 2px}
-.empty{padding:40px;text-align:center;color:var(--muted)}
-.modal{position:fixed;inset:0;background:#0f172a80;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+:root{
+ --forest:#0c3b2d;--green:#14513f;--leaf:#1f7a5c;--mint:#e6f2ec;--marigold:#f0a020;--marigold-d:#d98a0a;
+ --ink:#15231e;--muted:#5f716a;--line:#dde4e0;--bg:#edf1ee;--panel:#fff;
+ --r-lg:16px;--r-md:10px;--r-sm:8px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);font:14px/1.5 "Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid #f0a02099;outline-offset:2px}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+
+/* ---------- Header ---------- */
+header{position:relative;background:var(--forest);color:#fff;padding:20px max(20px,calc((100% - 1400px)/2 + 18px));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;overflow:hidden}
+header::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='120' viewBox='0 0 520 120' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.5'%3E%3Cpath d='M0 40Q130 10 260 40T520 40'/%3E%3Cpath d='M0 62Q130 32 260 62T520 62'/%3E%3Cpath d='M0 84Q130 54 260 84T520 84'/%3E%3Cpath d='M0 106Q130 76 260 106T520 106'/%3E%3C/svg%3E") right center/520px 120px no-repeat}
+.brand,.hd-right{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:46px;height:46px;flex:none}
+header h1{margin:0;font-size:24px;font-weight:800;letter-spacing:.02em;line-height:1.1}
+header p{margin:3px 0 0;color:#b7d6c8;font-size:12.5px}
+.hd-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sync{display:flex;align-items:center;gap:8px;background:#ffffff17;border:1px solid #ffffff22;padding:7px 13px;border-radius:999px;font-size:12.5px;max-width:100%}
+.dot{width:9px;height:9px;border-radius:50%;background:#facc15;flex:none}
+.sync.ok .dot{background:#4ade80;box-shadow:0 0 0 4px #4ade8026}.sync.err .dot{background:#f87171;box-shadow:0 0 0 4px #f8717126}
+button.ghost-light{background:transparent;border:1px solid #ffffff55;color:#fff;border-radius:999px;padding:7px 15px;font-weight:600;cursor:pointer}
+button.ghost-light:hover{background:#ffffff1c}
+
+main{max-width:1400px;margin:20px auto 0;padding:0 18px}
+
+/* ---------- Ringkasan komunikasi ---------- */
+.overview{display:grid;grid-template-columns:230px 1fr;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 1px 0 #fff inset,0 10px 30px -18px #0c3b2d55}
+.ov-total{background:var(--mint);padding:20px 22px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line)}
+.ov-total .lbl{font-size:13px;color:var(--green);font-weight:600}
+.ov-total .big{font-size:48px;line-height:1.05;font-weight:800;color:var(--forest);letter-spacing:-.02em;margin:4px 0 2px}
+.ov-total .sub{font-size:12.5px;color:var(--muted)}
+.ov-bar{padding:20px 22px;display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}
+.ov-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ov-head b{font-size:15px;font-weight:700}.ov-head span{font-size:12px;color:var(--muted)}
+.segbar{display:flex;gap:2px;height:16px;border-radius:999px;overflow:hidden;background:#e4eae6}
+.segbar span{display:block;height:100%;width:0;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.lg{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:6px 11px;cursor:pointer;font-size:13px;transition:background .15s,border-color .15s}
+.lg i{width:10px;height:10px;border-radius:50%;flex:none}
+.lg b{font-weight:800}
+.lg:hover{background:#f4f8f6;border-color:#c5d3cc}
+.lg.on{background:var(--mint);border-color:var(--leaf);box-shadow:0 0 0 1px var(--leaf) inset}
+.komnote{font-size:12.5px;color:var(--muted);margin:10px 4px 14px}
+
+/* ---------- Kepatuhan bulanan ---------- */
+.kp-panel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);margin-bottom:14px}
+.kp-item{padding:14px 20px;border-left:1px solid var(--line)}
+.kp-item:first-child{border-left:0}
+.kp-item small{display:block;color:var(--muted);font-size:12px;font-weight:500}
+.kp-item .num{font-size:28px;font-weight:800;line-height:1.2;margin-top:2px}
+.kp-item.hl{background:linear-gradient(90deg,#fdf3df,#fff 70%);border-left:4px solid var(--marigold);border-radius:0 var(--r-lg) var(--r-lg) 0}
+.kp-item.hl .num{color:var(--marigold-d)}
+
+/* ---------- Toolbar ---------- */
+.toolbar{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:14px;display:flex;flex-direction:column;gap:10px}
+.filters,.tb-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tb-actions{justify-content:space-between}
+.tb-actions .grp{display:flex;gap:8px;flex-wrap:wrap}
+input,select,textarea{border:1px solid #c9d5cf;border-radius:var(--r-md);padding:9px 12px;background:#fff;transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover,textarea:hover{border-color:#a9bbb2}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--leaf);box-shadow:0 0 0 3px #1f7a5c26}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;cursor:pointer;
+ background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235f716a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center}
+#search{flex:1;min-width:260px;padding-left:38px;
+ background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235f716a' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center}
+.filters select{min-width:170px}
+button{cursor:pointer;font-weight:600;border:1px solid #c9d5cf;border-radius:var(--r-md);padding:9px 14px;background:#fff;transition:background .15s,border-color .15s,transform .05s}
+button:hover{background:#f4f8f6}button:active{transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:default;transform:none}
+button.solid{background:var(--green);border-color:var(--green);color:#fff}button.solid:hover{background:var(--forest)}
+button.danger-solid{background:#a8281f;border-color:#a8281f;color:#fff}button.danger-solid:hover{background:#8a1f18}
+button.danger-ghost{color:#a8281f;border-color:#e8c6c3}button.danger-ghost:hover{background:#fdf1f0}
+button.accent{background:var(--marigold);border-color:var(--marigold);color:#2a1b00}button.accent:hover{background:var(--marigold-d)}
+
+/* ---------- Tabel ---------- */
+.tablewrap{overflow:auto;max-height:72vh;background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r-lg) var(--r-lg)}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1100px}
+th,td{padding:12px 14px;border-bottom:1px solid #edf1ee;text-align:left;vertical-align:top}
+th{background:#f6f9f7;color:#40554c;font-size:12.5px;font-weight:700;position:sticky;top:0;z-index:2;white-space:nowrap;border-bottom:1px solid var(--line)}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:#f6faf8}
+td:first-child{color:var(--muted);font-weight:600;width:56px}
+td.name{font-weight:700;min-width:200px}
+td.name a{color:var(--green);cursor:pointer;text-decoration:none;border-bottom:1px solid transparent}
+td.name a:hover{border-bottom-color:var(--green)}
+td.address{min-width:230px;color:#4b5f56}
+td:nth-child(3){min-width:150px;color:#4b5f56}
+td:nth-child(5){white-space:nowrap;font-size:13px;color:#33463e}
+td select{min-width:190px;padding:6px 32px 6px 12px;font-size:13px;font-weight:600;border-radius:999px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#eef2ef;color:#475569;white-space:nowrap}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.75}
+.status-belum{background-color:#eef2ef;color:#586a62}
+.status-tidak{background-color:#fde4e2;color:#9f1f17}
+.status-sudah{background-color:#d9f2e1;color:#14683a}
+.status-respon{background-color:#fdeccb;color:#8a5200}
+.status-laporan{background-color:#dbe8fd;color:#1c4aa6}
+.status-tutup{background-color:#334155;color:#fff}
+.kp-sudah,.kp-penuh{background:#d9f2e1;color:#14683a}.kp-belum{background:#fde6cf;color:#9a4a07}.kp-aktif{background:#e6eaee;color:#4b5a68}.kp-sebagian{background:#fdeccb;color:#8a5200}.kp-tidak{background:#fde4e2;color:#9f1f17}
+.upd{display:block;font-size:11px;color:var(--muted);margin:4px 0 0 12px}
+.note-ico{font-size:12px;margin-left:4px}
+.empty{padding:56px 20px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4px;color:var(--muted);flex-wrap:wrap}
+.pager{display:flex;gap:8px;align-items:center}.pager button{padding:7px 13px}
+.note{font-size:12.5px;color:var(--muted);margin:6px 4px 22px;max-width:80ch}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;background:#0c3b2d99;backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
 .modal.open{display:flex}
-.box{background:white;border-radius:14px;max-width:620px;width:100%;max-height:92vh;overflow:auto;padding:20px 22px}
-.box h2{margin:0 0 2px;font-size:18px}.box .sub{color:var(--muted);font-size:12.5px;margin-bottom:12px}
-.months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 14px}
-.m{border-radius:8px;padding:6px 4px;text-align:center;font-size:11px;font-weight:700;background:#f1f5f9;color:#64748b}
-.m small{display:block;font-weight:500;font-size:9.5px}
-.m.ok{background:#dcfce7;color:#166534}.m.no{background:#ffedd5;color:#9a3412}
-.box label{display:block;font-size:12px;font-weight:700;color:#475569;margin:10px 0 4px}
-.box select,.box textarea{width:100%}textarea{min-height:80px;resize:vertical}
-.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
-footer{background:#868b94;color:#d5f5e3;padding:22px max(20px,calc((100% - 1400px)/2));font-size:16px;line-height:1.6;margin-top:10px}
-footer a{color:#d5f5e3;text-decoration:none}footer a:hover{text-decoration:underline}
-footer .author{color:#34d399;font-weight:500}
-@media(max-width:750px){.cards{grid-template-columns:repeat(2,1fr)}header h1{font-size:20px}.toolbar>*{width:100%}.months{grid-template-columns:repeat(4,1fr)}}
+.modal.open .box{animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.box{background:#fff;border-radius:18px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:24px 26px;box-shadow:0 30px 60px -20px #0c3b2d99}
+.box h2{margin:0 0 2px;font-size:19px;font-weight:800;color:var(--forest)}
+.box .sub{color:var(--muted);font-size:12.5px;margin-bottom:12px}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:12px 0 16px}
+.m{border-radius:var(--r-md);padding:7px 4px;text-align:center;font-size:12px;font-weight:700;background:#f1f4f2;color:#64748b;cursor:pointer;border:1px solid transparent;transition:transform .1s}
+.m:hover{transform:translateY(-1px)}
+.m small{display:block;font-weight:500;font-size:10px}
+.m.ok{background:#d9f2e1;color:#14683a}.m.no{background:#fde6cf;color:#9a4a07}
+.m.sel{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+.box label{display:block;font-size:12.5px;font-weight:700;color:#3a4f46;margin:12px 0 5px}
+.box select,.box textarea,.box input{width:100%}
+textarea{min-height:90px;resize:vertical}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.login-brand .mark{width:40px;height:40px}
+
+/* ---------- Footer ---------- */
+footer{background:var(--forest);color:#a9cdbd;padding:22px max(20px,calc((100% - 1400px)/2 + 18px));font-size:13px;line-height:1.7;margin-top:8px}
+footer a{color:#a9cdbd;text-decoration:none}footer a:hover{text-decoration:underline}
+footer .author{color:var(--marigold);font-weight:700}
+
+@media(max-width:860px){
+ .overview{grid-template-columns:1fr}.ov-total{border-right:0;border-bottom:1px solid var(--line)}
+ .kp-panel{grid-template-columns:repeat(2,1fr)}.kp-item:nth-child(3){border-left:0}.kp-item:nth-child(n+3){border-top:1px solid var(--line)}
+ .kp-item.hl{border-radius:0}
+}
+@media(max-width:750px){
+ header h1{font-size:21px}header p{font-size:12px}
+ .filters>*{flex:1 1 100%}.tb-actions{justify-content:flex-start}
+ .months{grid-template-columns:repeat(4,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== Sentuhan tambahan (tata letak tidak berubah) ===== */
+.mark{filter:drop-shadow(0 6px 10px #0006);transition:transform .25s}
+.brand:hover .mark{transform:rotate(-6deg) scale(1.05)}
+header h1{text-shadow:0 2px 10px #0004}
+#thKom::before{content:"";display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;background:var(--leaf);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 14v-2a9 9 0 0 1 18 0v2'/%3E%3Cpath d='M21 14v3a2 2 0 0 1-2 2h-2v-6h2a2 2 0 0 1 2 2z'/%3E%3Cpath d='M3 14v3a2 2 0 0 0 2 2h2v-6H5a2 2 0 0 0-2 2z'/%3E%3Cpath d='M19 19c0 1.5-2 2.5-5 2.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 14v-2a9 9 0 0 1 18 0v2'/%3E%3Cpath d='M21 14v3a2 2 0 0 1-2 2h-2v-6h2a2 2 0 0 1 2 2z'/%3E%3Cpath d='M3 14v3a2 2 0 0 0 2 2h2v-6H5a2 2 0 0 0-2 2z'/%3E%3Cpath d='M19 19c0 1.5-2 2.5-5 2.5'/%3E%3C/svg%3E") center/contain no-repeat}
+tbody tr{transition:background .12s}tbody tr:hover{background:#f1f8f4}
+td.name a{transition:color .12s}td.name a:hover{color:var(--marigold-d)}
+button{transition:transform .1s,box-shadow .15s,filter .15s}
+button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 4px 10px #0c3b2d1f}
+button:active:not(:disabled){transform:none}
+.box{animation:popin .18s ease}
+@keyframes popin{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+::-webkit-scrollbar{height:10px;width:10px}::-webkit-scrollbar-thumb{background:#c6d2cc;border-radius:10px}::-webkit-scrollbar-thumb:hover{background:#9fb2a9}
+
+/* ===== Kartu ringkasan (tampilan semula dipertahankan) ===== */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.cards .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:15px 17px;box-shadow:0 2px 8px #0f172a08;transition:transform .15s,box-shadow .15s}
+.cards .card:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0f172a12}
+.cards .card small{color:#64748b;display:block;font-size:12px}
+.cards .card .num{font-size:26px;font-weight:750;margin-top:4px;color:#1e293b}
+#monthCards .card{border-left:4px solid #ef8b28}
+#topCards{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:900px){#topCards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:750px){.cards,#topCards{grid-template-columns:repeat(2,1fr)}}
 </style></head><body>
 <header>
- <div><h1>SIPATUH</h1><p>Sistem Informasi Pengingat dan Pemantauan Kepatuhan Pajak</p></div>
- <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="sync" id="sync"><span class="dot"></span><span id="syncText">Menghubungkan ke Google Sheet…</span></div><button id="logout" style="background:#ffffff1f;color:#fff;border-color:#ffffff55;padding:7px 12px">Keluar</button></div>
+ <div class="brand">
+  <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#f0a020"/><g transform="translate(8 7) scale(1.33)" fill="none" stroke="#0c3b2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 14v3a2 2 0 0 1-2 2h-2v-6h2a2 2 0 0 1 2 2z"/><path d="M3 14v3a2 2 0 0 0 2 2h2v-6H5a2 2 0 0 0-2 2z"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></g><circle cx="37" cy="37" r="8" fill="#0c3b2d"/><path d="M33.5 37l2.4 2.4 4.2-4.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><h1>SIPATUH</h1><p>Sistem Informasi Pengingat dan Pemantauan Kepatuhan Pajak</p></div>
+ </div>
+ <div class="hd-right"><div class="sync" id="sync"><span class="dot"></span><span id="syncText">Menghubungkan ke Google Sheet…</span></div><button id="logout" class="ghost-light">Keluar</button></div>
 </header>
 <main>
-<section class="cards">
+<section class="cards" id="topCards">
 <div class="card"><small>Total Wajib Pajak</small><div class="num" id="total">0</div></div>
 <div class="card"><small>Belum Dihubungi</small><div class="num" id="belum">0</div></div>
 <div class="card"><small>Sudah Dihubungi</small><div class="num" id="sudah">0</div></div>
 <div class="card"><small>Sudah Kirim Laporan</small><div class="num" id="laporan">0</div></div>
+<div class="card"><small>Tutup</small><div class="num" id="tutup">0</div></div>
 </section>
+<p class="komnote" id="komNote"></p>
 <section class="cards" id="monthCards" style="display:none">
 <div class="card"><small id="mcTitle">Sudah Lapor</small><div class="num" id="mcSudah">0</div></div>
 <div class="card"><small>Belum Lapor</small><div class="num" id="mcBelum">0</div></div>
@@ -66,40 +202,50 @@ footer .author{color:#34d399;font-weight:500}
 <div class="card"><small>Persentase Sudah Lapor (dari yang aktif)</small><div class="num" id="mcPct">0%</div></div>
 </section>
 <section class="toolbar">
-<input id="search" placeholder="Cari nama usaha, alamat, NPWPD, atau jenis pajak...">
-<select id="filterBulan" title="Pilih bulan untuk melihat status kepatuhan per bulan"><option value="">Semua bulan (ringkasan)</option></select>
-<select id="filterStatus"><option value="">Semua status komunikasi</option></select>
-<select id="filterKepatuhan"><option value="">Semua status kepatuhan</option></select>
-<select id="pageSize"><option>25</option><option>50</option><option>100</option><option>200</option></select>
-<button id="refresh">Muat ulang</button>
-<button class="primary" id="export">Ekspor CSV</button>
-<button id="reset">Reset status komunikasi</button>
+ <div class="filters">
+  <input id="search" type="search" placeholder="Cari nama usaha, alamat, NPWPD, atau jenis pajak…" aria-label="Cari">
+  <select id="filterBulan" title="Pilih bulan untuk melihat status kepatuhan dan komunikasi per bulan"><option value="">Semua bulan (ringkasan)</option></select>
+  <select id="filterStatus"><option value="">Semua status komunikasi</option></select>
+  <select id="filterKepatuhan"><option value="">Semua status kepatuhan</option></select>
+  <select id="pageSize" title="Jumlah baris per halaman"><option value="25">25 baris</option><option value="50">50 baris</option><option value="100">100 baris</option><option value="200">200 baris</option></select>
+ </div>
+ <div class="tb-actions">
+  <div class="grp"><button id="reset" class="danger-ghost">Reset status komunikasi</button></div>
+  <div class="grp">
+   <button id="refresh">Muat ulang</button>
+   <button id="export">Ekspor CSV</button>
+   <button class="solid" id="exportXls">Ekspor Excel</button>
+   <button class="danger-solid" id="exportPdf">Ekspor PDF</button>
+  </div>
+ </div>
 </section>
 <div class="tablewrap"><table><thead><tr>
-<th>No</th><th>Nama Usaha</th><th>Jenis Pajak</th><th>Alamat</th><th>NPWPD</th><th id="thKp">Status Kepatuhan</th><th>Status Komunikasi</th>
+<th>No</th><th>Nama Usaha</th><th>Jenis Pajak</th><th>Alamat</th><th>NPWPD</th><th id="thKp">Status Kepatuhan</th><th id="thKom">Status Komunikasi</th>
 </tr></thead><tbody id="tbody"><tr><td colspan="7" class="empty">Memuat data…</td></tr></tbody></table></div>
 <div class="bottom"><span id="info"></span><div class="pager"><button id="prev">Sebelumnya</button><span id="page"></span><button id="next">Berikutnya</button></div></div>
 <p class="note">Berorientasi pada peningkatan kepatuhan Wajib Pajak melalui layanan call center, edukasi, imbauan, dan pengingat kewajiban perpajakan PBJT</p>
 </main>
 <footer>
- Developed with <span aria-label="cinta">💖</span> by <a class="author" id="ftAuthor" href="#">Putu Satya</a> |
+ Developed with <span aria-label="cinta">💖</span> by <a class="author" id="ftAuthor" href="#">Putu Satya</a> ·
  <a id="ftPrivacy" href="#">Privacy Policy</a> · <a id="ftTerms" href="#">Terms of Service</a>
 </footer>
 
-<div class="modal" id="login"><div class="box" style="max-width:400px">
- <h2>Masuk</h2><div class="sub">Masukkan nama petugas dan kode akses dari admin.</div>
- <label for="lUser">Nama petugas</label><input id="lUser" style="width:100%" maxlength="60" autocomplete="name">
- <label for="lCode">Kode akses</label><input id="lCode" type="password" style="width:100%" autocomplete="current-password">
- <div id="loginMsg" style="color:#b91c1c;font-size:12.5px;min-height:18px;margin-top:8px"></div>
- <div class="actions"><button class="primary" id="lGo">Masuk</button></div>
+<div class="modal" id="login"><div class="box" style="max-width:410px">
+ <div class="login-brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#f0a020"/><g transform="translate(8 7) scale(1.33)" fill="none" stroke="#0c3b2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 14v3a2 2 0 0 1-2 2h-2v-6h2a2 2 0 0 1 2 2z"/><path d="M3 14v3a2 2 0 0 0 2 2h2v-6H5a2 2 0 0 0-2 2z"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></g><circle cx="37" cy="37" r="8" fill="#0c3b2d"/><path d="M33.5 37l2.4 2.4 4.2-4.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>Masuk ke SIPATUH</h2></div></div>
+ <div class="sub">Masukkan nama petugas dan kode akses dari admin.</div>
+ <label for="lUser">Nama petugas</label><input id="lUser" maxlength="60" autocomplete="name">
+ <label for="lCode">Kode akses</label><input id="lCode" type="password" autocomplete="current-password">
+ <div id="loginMsg" style="color:#a8281f;font-size:12.5px;min-height:18px;margin-top:8px"></div>
+ <div class="actions"><button class="accent" id="lGo">Masuk</button></div>
 </div></div>
 
 <div class="modal" id="modal"><div class="box">
  <h2 id="mNama"></h2><div class="sub" id="mSub"></div>
  <div class="months" id="mMonths"></div>
+ <label for="mBulan">Bulan komunikasi</label><select id="mBulan"></select>
  <label for="mStatus">Status komunikasi</label><select id="mStatus"></select>
  <label for="mCatatan">Catatan</label><textarea id="mCatatan" maxlength="1000" placeholder="Contoh: dihubungi via WhatsApp 2/12, akan lapor minggu depan"></textarea>
- <div class="actions"><button id="mClose">Tutup</button><button class="primary" id="mSave">Simpan</button></div>
+ <div class="actions"><button id="mClose">Tutup</button><button class="accent" id="mSave">Simpan</button></div>
 </div></div>
 
 <script src="config.js"></script>
@@ -107,8 +253,11 @@ footer .author{color:#34d399;font-weight:500}
 let DATA=[],OPTIONS=[],MONTHS=[],byNo={},page=1,pending=0,filled=false,current=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const cls=s=>s==="Belum dihubungi"?"status-belum":s==="Tidak bisa dihubungi"?"status-tidak":s==="Sudah dihubungi"?"status-sudah":s==="Belum respon"?"status-respon":"status-laporan";
+const cls=s=>s==="Belum dihubungi"?"status-belum":s==="Tidak bisa dihubungi"?"status-tidak":s==="Sudah dihubungi"?"status-sudah":s==="Belum respon"?"status-respon":s==="Tutup"?"status-tutup":"status-laporan";
 const NA="BELUM AKTIF";
+const mIdx=()=>MONTHS.indexOf($("filterBulan").value);
+function latestKom(r){for(let i=11;i>=0;i--){const s=r.kom[i];if(s&&s!==OPTIONS[0])return{i,s}}return{i:-1,s:OPTIONS[0]}}
+function komOf(r){const i=mIdx();return i>=0?(r.kom[i]||OPTIONS[0]):latestKom(r).s}
 const norm=v=>{v=String(v||"").trim().toUpperCase();return(!v||v==="—"||v==="-")?NA:v};
 function overall(r){
  if(r.kepatuhan)return String(r.kepatuhan).trim().toUpperCase();
@@ -175,20 +324,25 @@ function load(){
 }
 function fillFilters(){
  MONTHS.forEach(m=>$("filterBulan").add(new Option(m,m)));
+ MONTHS.forEach(m=>$("mBulan").add(new Option(m,m)));
  OPTIONS.forEach(s=>{$("filterStatus").add(new Option(s,s));$("mStatus").add(new Option(s,s))});
 }
 function filtered(){
  const q=$("search").value.toLowerCase().trim(),st=$("filterStatus").value,kf=$("filterKepatuhan").value;
  return DATA.filter(r=>{
   const hay=[r.nama,r.alamat,r.npwpd,r.jenis].join(" ").toLowerCase();
-  return(!q||hay.includes(q))&&(!st||r.komunikasi===st)&&(!kf||kp(r)===kf);
+  return(!q||hay.includes(q))&&(!st||komOf(r)===st)&&(!kf||kp(r)===kf);
  });
 }
 const fmt=n=>n.toLocaleString("id-ID");
+const STC={"Belum dihubungi":"#b9c6bf","Tidak bisa dihubungi":"#dc2626","Sudah dihubungi":"#16a34a","Belum respon":"#f59e0b","Sudah kirim laporan":"#2563eb","Tutup":"#334155"};
 function updateCards(){
- const c=s=>DATA.filter(r=>r.komunikasi===s).length;
+ const m=$("filterBulan").value;
+ const c=s=>DATA.filter(r=>komOf(r)===s).length;
  $("total").textContent=fmt(DATA.length);$("belum").textContent=fmt(c("Belum dihubungi"));
- $("sudah").textContent=fmt(c("Sudah dihubungi"));$("laporan").textContent=fmt(c("Sudah kirim laporan"));
+ $("sudah").textContent=fmt(c("Sudah dihubungi"));$("laporan").textContent=fmt(c("Sudah kirim laporan"));$("tutup").textContent=fmt(c("Tutup"));
+ $("thKom").textContent=m?"Status Komunikasi · "+m:"Status Komunikasi (terbaru)";
+ $("komNote").textContent=m?"Status komunikasi dihitung dan dicatat untuk bulan "+m+".":"Mode ringkasan: tabel menampilkan status komunikasi terbaru tiap wajib pajak. Pilih bulan di filter, atau klik nama usaha, untuk mengisi status per bulan.";
 }
 function updateMonthCards(){
  const m=$("filterBulan").value,box=$("monthCards");
@@ -199,58 +353,156 @@ function updateMonthCards(){
  $("mcTitle").textContent="Sudah Lapor · "+m;$("mcSudah").textContent=fmt(su);$("mcBelum").textContent=fmt(be);$("mcAktif").textContent=fmt(ak);
  $("mcPct").textContent=(su+be?(su/(su+be)*100).toFixed(1).replace(".",","):"0")+"%";box.style.display="";
 }
+function rowHtml(r){
+ const i=mIdx(),k=komOf(r),lt=latestKom(r),cat=i>=0?r.cat[i]:(lt.i>=0?r.cat[lt.i]:"");
+ const kom=i>=0
+  ?`<select aria-label="Status komunikasi ${esc(r.nama)}" data-no="${esc(r.no)}" class="${cls(k)}">${OPTIONS.map(o=>`<option ${o===k?"selected":""}>${o}</option>`).join("")}</select>${r.upd[i]?`<span class="upd">${esc(r.upd[i])}</span>`:""}`
+  :`<span class="tag ${cls(k)}">${esc(k)}</span>${lt.i>=0?`<span class="upd">${MONTHS[lt.i]}${r.upd[lt.i]?" · "+esc(r.upd[lt.i]):""}</span>`:""}`;
+ return `<tr>
+  <td>${esc(r.no)}</td>
+  <td class="name"><a data-detail="${esc(r.no)}">${esc(r.nama)}</a>${cat?' <span class="note-ico" title="'+esc(cat)+'">📝</span>':""}</td>
+  <td>${esc(r.jenis)}</td><td class="address">${esc(r.alamat)}</td><td>${esc(r.npwpd)}</td>
+  <td><span class="tag ${kpCls(kp(r))}">${esc(kp(r))}</span></td>
+  <td>${kom}</td></tr>`;
+}
 function render(){
  updateCards();updateMonthCards();
  const rows=filtered(),size=+$("pageSize").value,pages=Math.max(1,Math.ceil(rows.length/size));
  page=Math.min(page,pages);const start=(page-1)*size,view=rows.slice(start,start+size);
- $("tbody").innerHTML=view.length?view.map(r=>`<tr>
-  <td>${esc(r.no)}</td>
-  <td class="name"><a data-detail="${esc(r.no)}">${esc(r.nama)}</a>${r.catatan?' <span class="note-ico" title="'+esc(r.catatan)+'">📝</span>':""}</td>
-  <td>${esc(r.jenis)}</td><td class="address">${esc(r.alamat)}</td><td>${esc(r.npwpd)}</td>
-  <td><span class="tag ${kpCls(kp(r))}">${esc(kp(r))}</span></td>
-  <td><select aria-label="Status komunikasi ${esc(r.nama)}" data-no="${esc(r.no)}" class="${cls(r.komunikasi)}">${OPTIONS.map(o=>`<option ${o===r.komunikasi?"selected":""}>${o}</option>`).join("")}</select>${r.diperbarui?`<span class="upd">${esc(r.diperbarui)}</span>`:""}</td></tr>`).join("")
-  :`<tr><td colspan="7" class="empty">Tidak ada data yang cocok.</td></tr>`;
+ $("tbody").innerHTML=view.length?view.map(rowHtml).join(""):`<tr><td colspan="7" class="empty"><b>Tidak ada data yang cocok</b>Ubah kata kunci atau longgarkan filter.</td></tr>`;
  $("info").textContent=`Menampilkan ${rows.length?start+1:0}–${Math.min(start+size,rows.length)} dari ${fmt(rows.length)} data`;
  $("page").textContent=`Halaman ${page} / ${pages}`;$("prev").disabled=page===1;$("next").disabled=page===pages;
 }
-function save(no,status,catatan,done){
- const r=byNo[no],prev={k:r.komunikasi,c:r.catatan,d:r.diperbarui};
- r.komunikasi=status;if(catatan!==undefined)r.catatan=catatan;
+function save(no,bulan,status,catatan,done){
+ const i=MONTHS.indexOf(bulan),r=byNo[no],prev={k:r.kom[i],c:r.cat[i],u:r.upd[i]};
+ r.kom[i]=status;if(catatan!==undefined)r.cat[i]=catatan;
  pending++;setSync("","Menyimpan ke Google Sheet…");render();
  run("updateStatus",res=>{
-  pending--;r.diperbarui=res.diperbarui;render();
-  setSync(pending?"":"ok",pending?"Menyimpan…":"Tersimpan · "+res.diperbarui);if(done)done(true);
+  pending--;r.upd[i]=res.diperbarui;render();
+  setSync(pending?"":"ok",pending?"Menyimpan…":"Tersimpan · "+bulan+" · "+res.diperbarui);if(done)done(true);
  },err=>{
-  pending--;r.komunikasi=prev.k;r.catatan=prev.c;r.diperbarui=prev.d;render();
+  pending--;r.kom[i]=prev.k;r.cat[i]=prev.c;r.upd[i]=prev.u;render();
   setSync("err","Gagal menyimpan");alert("Perubahan gagal disimpan: "+(err.message||err));if(done)done(false);
- },no,status,catatan);
+ },no,bulan,status,catatan);
 }
-$("tbody").addEventListener("change",e=>{if(e.target.matches("select[data-no]"))save(e.target.dataset.no,e.target.value)});
+$("tbody").addEventListener("change",e=>{if(e.target.matches("select[data-no]"))save(e.target.dataset.no,$("filterBulan").value,e.target.value)});
 $("tbody").addEventListener("click",e=>{const a=e.target.closest("[data-detail]");if(a)openDetail(a.dataset.detail)});
+function fillModalMonth(){
+ const i=MONTHS.indexOf($("mBulan").value),r=byNo[current];
+ $("mStatus").value=r.kom[i]||OPTIONS[0];$("mCatatan").value=r.cat[i]||"";
+ document.querySelectorAll("#mMonths .m").forEach((el,j)=>el.classList.toggle("sel",j===i));
+}
 function openDetail(no){
  const r=byNo[no];if(!r)return;current=no;
  $("mNama").textContent=r.nama;$("mSub").textContent=`${r.jenis} · NPWPD ${r.npwpd} · ${overall(r)}`;
- $("mMonths").innerHTML=MONTHS.map((m,i)=>{const v=norm(r.bulan[i]);return `<div class="m ${v==="SUDAH LAPOR"?"ok":v==="BELUM LAPOR"?"no":""}">${m}<small>${v==="SUDAH LAPOR"?"Sudah lapor":v==="BELUM LAPOR"?"Belum lapor":"Belum aktif"}</small></div>`}).join("");
- $("mStatus").value=r.komunikasi;$("mCatatan").value=r.catatan||"";$("modal").classList.add("open");
+ $("mMonths").innerHTML=MONTHS.map((m,i)=>{const v=norm(r.bulan[i]);return `<div class="m ${v==="SUDAH LAPOR"?"ok":v==="BELUM LAPOR"?"no":""}" data-m="${m}" title="Klik untuk mengisi komunikasi bulan ${m}">${m}<small>${v==="SUDAH LAPOR"?"Sudah lapor":v==="BELUM LAPOR"?"Belum lapor":"Belum aktif"}</small></div>`}).join("");
+ $("mBulan").value=$("filterBulan").value||MONTHS[new Date().getMonth()];
+ fillModalMonth();$("modal").classList.add("open");
 }
+$("mBulan").addEventListener("change",()=>{if(current)fillModalMonth()});
+$("mMonths").addEventListener("click",e=>{const c=e.target.closest("[data-m]");if(c&&current){$("mBulan").value=c.dataset.m;fillModalMonth()}});
 const closeModal=()=>{$("modal").classList.remove("open");current=null};
 $("mClose").onclick=closeModal;$("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
-$("mSave").onclick=()=>{const no=current;$("mSave").disabled=true;save(no,$("mStatus").value,$("mCatatan").value,ok=>{$("mSave").disabled=false;if(ok)closeModal()})};
+$("mSave").onclick=()=>{const no=current;$("mSave").disabled=true;save(no,$("mBulan").value,$("mStatus").value,$("mCatatan").value,ok=>{$("mSave").disabled=false;if(ok)closeModal()})};
 $("filterBulan").addEventListener("change",()=>{page=1;fillKepatuhan();render()});
 ["search","filterStatus","filterKepatuhan","pageSize"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",()=>{page=1;render()}));
 $("prev").onclick=()=>{page--;render()};$("next").onclick=()=>{page++;render()};
 $("refresh").onclick=load;
 $("reset").onclick=()=>{
- if(!confirm("Kembalikan SELURUH status komunikasi menjadi Belum dihubungi? Ini memengaruhi semua pengguna."))return;
- setSync("","Mereset…");
- run("resetAll",()=>load(),err=>{setSync("err","Gagal reset");alert(err.message||err)});
+ const m=$("filterBulan").value;
+ if(!m){alert("Pilih bulan terlebih dahulu di filter bulan, lalu klik Reset. Reset hanya berlaku untuk satu bulan.");return}
+ if(!confirm("Kembalikan SELURUH status komunikasi bulan "+m+" menjadi Belum dihubungi? Ini memengaruhi semua pengguna."))return;
+ setSync("","Mereset "+m+"…");
+ run("resetAll",()=>load(),err=>{setSync("err","Gagal reset");alert(err.message||err)},m);
 };
+/* ===== Ekspor (mengikuti filter & bulan yang sedang dipilih) ===== */
+const XLSX_URL="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",
+ JSPDF_URL="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
+ AUTOTABLE_URL="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js";
+const scriptCache={};
+function loadScript(url){
+ if(!scriptCache[url])scriptCache[url]=new Promise((res,rej)=>{
+  const s=document.createElement("script");s.src=url;s.onload=res;
+  s.onerror=()=>{delete scriptCache[url];rej(new Error("Gagal memuat pustaka ekspor. Periksa koneksi internet."))};
+  document.head.appendChild(s);
+ });
+ return scriptCache[url];
+}
+const num=v=>/^\d+$/.test(String(v))?Number(v):v;
+function exportName(ext){const m=$("filterBulan").value;return"Pemantauan_Kepatuhan_PBJT_2026"+(m?"_"+m:"")+"."+ext}
+function filterInfo(){
+ const m=$("filterBulan").value,q=$("search").value.trim(),st=$("filterStatus").value,kf=$("filterKepatuhan").value,p=[];
+ p.push("Bulan: "+(m||"Semua bulan (ringkasan)"));
+ if(st)p.push("Status komunikasi: "+st);if(kf)p.push("Status kepatuhan: "+kf);if(q)p.push("Pencarian: "+q);
+ return p.join("  |  ");
+}
+// tabel lengkap untuk CSV & Excel
+function tableFull(){
+ const rows=filtered(),i=mIdx(),m=$("filterBulan").value;
+ if(i>=0)return{
+  head:["NO","NAMA USAHA","JENIS PAJAK","ALAMAT","NPWPD","STATUS KEPATUHAN "+m,"STATUS KOMUNIKASI "+m,"CATATAN "+m,"DIPERBARUI "+m],
+  body:rows.map(r=>[num(r.no),r.nama,r.jenis,r.alamat,r.npwpd,kp(r),r.kom[i],r.cat[i]||"",r.upd[i]||""])};
+ return{
+  head:["NO","NAMA USAHA","JENIS PAJAK","ALAMAT","NPWPD",...MONTHS,"STATUS KEPATUHAN",...MONTHS.map(x=>"KOM "+x),...MONTHS.map(x=>"CAT "+x),...MONTHS.map(x=>"UPD "+x)],
+  body:rows.map(r=>[num(r.no),r.nama,r.jenis,r.alamat,r.npwpd,...r.bulan,overall(r),...r.kom,...r.cat,...r.upd])};
+}
+// tabel ringkas untuk PDF (muat di kertas A4 landscape)
+function tablePdf(){
+ const rows=filtered(),i=mIdx(),m=$("filterBulan").value;
+ if(i>=0)return{
+  head:["No","Nama Usaha","Jenis Pajak","Alamat","NPWPD","Status Kepatuhan "+m,"Status Komunikasi "+m,"Catatan","Diperbarui"],
+  body:rows.map(r=>[r.no,r.nama,r.jenis,r.alamat,r.npwpd,kp(r),r.kom[i],r.cat[i]||"",r.upd[i]||""]),
+  widths:[30,120,90,140,90,65,75,80,60]};
+ return{
+  head:["No","Nama Usaha","Jenis Pajak","Alamat","NPWPD","Status Kepatuhan","Komunikasi Terbaru","Bulan","Catatan","Diperbarui"],
+  body:rows.map(r=>{const l=latestKom(r);return[r.no,r.nama,r.jenis,r.alamat,r.npwpd,overall(r),l.s,l.i>=0?MONTHS[l.i]:"-",l.i>=0?(r.cat[l.i]||""):"",l.i>=0?(r.upd[l.i]||""):""]}),
+  widths:[30,120,85,125,85,65,70,35,70,55]};
+}
+async function withBusy(btn,label,fn){
+ const old=btn.textContent;btn.disabled=true;btn.textContent=label;
+ try{await fn()}catch(e){alert(e.message||e)}finally{btn.disabled=false;btn.textContent=old}
+}
+function download(blob,name){const a=document.createElement("a"),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function needData(){if(!DATA.length||!filtered().length){alert("Tidak ada data untuk diekspor.");return false}return true}
 $("export").onclick=()=>{
- const cols=["NO","JENIS PAJAK","NAMA USAHA","ALAMAT","NPWPD",...MONTHS,"STATUS KEPATUHAN","STATUS KOMUNIKASI","CATATAN","DIPERBARUI"];
- const csv=[cols,...DATA.map(r=>[r.no,r.jenis,r.nama,r.alamat,r.npwpd,...r.bulan,overall(r),r.komunikasi,r.catatan,r.diperbarui])]
-  .map(row=>row.map(v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
- const a=document.createElement("a"),url=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
- a.href=url;a.download="Pemantauan_Kepatuhan_PBJT_2026.csv";a.click();URL.revokeObjectURL(url);
+ if(!needData())return;const {head,body}=tableFull();
+ const csv=[head,...body].map(row=>row.map(v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ download(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),exportName("csv"));
+};
+$("exportXls").onclick=()=>{
+ if(!needData())return;
+ withBusy($("exportXls"),"Menyiapkan…",async()=>{
+  await loadScript(XLSX_URL);
+  const {head,body}=tableFull();
+  const ws=XLSX.utils.aoa_to_sheet([head,...body]);
+  ws["!cols"]=head.map((h,c)=>({wch:Math.min(45,Math.max(String(h).length,...body.slice(0,300).map(r=>String(r[c]==null?"":r[c]).length))+2)}));
+  ws["!autofilter"]={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:body.length,c:head.length-1}})};
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Data");
+  XLSX.writeFile(wb,exportName("xlsx"));
+ });
+};
+$("exportPdf").onclick=()=>{
+ if(!needData())return;
+ withBusy($("exportPdf"),"Menyiapkan…",async()=>{
+  await loadScript(JSPDF_URL);await loadScript(AUTOTABLE_URL);
+  const {head,body,widths}=tablePdf();
+  const doc=new window.jspdf.jsPDF({orientation:"landscape",unit:"pt",format:"a4"});
+  const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
+  doc.setFont("helvetica","bold");doc.setFontSize(14);doc.text("Pemantauan Kepatuhan PBJT 2026",40,38);
+  doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(90);
+  doc.text(filterInfo(),40,54);
+  doc.text("Dicetak: "+new Date().toLocaleString("id-ID")+(store.get("pbjt_user")?"  |  Oleh: "+store.get("pbjt_user"):"")+"  |  Jumlah data: "+fmt(body.length),40,67);
+  const cs={};widths.forEach((w,i)=>cs[i]={cellWidth:w});
+  doc.autoTable({startY:78,head:[head],body,theme:"grid",margin:{left:40,right:40,bottom:34},
+   styles:{fontSize:7,cellPadding:3,overflow:"linebreak",valign:"top",lineColor:[226,232,240],lineWidth:.4},
+   headStyles:{fillColor:[23,107,82],textColor:255,fontStyle:"bold"},
+   alternateRowStyles:{fillColor:[248,250,252]},columnStyles:cs});
+  const n=doc.getNumberOfPages();
+  for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(120);
+   doc.text("SIPATUH · Sistem Informasi Pengingat dan Pemantauan Kepatuhan Pajak",40,H-18);
+   doc.text("Halaman "+i+" / "+n,W-40,H-18,{align:"right"});}
+  doc.save(exportName("pdf"));
+ });
 };
 // muat ulang otomatis tiap 2 menit agar perubahan pengguna lain terlihat
 setInterval(()=>{if(!pending&&!current&&!document.hidden)load()},120000);
