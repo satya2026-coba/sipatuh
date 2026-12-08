@@ -305,7 +305,7 @@ function apiQueued(action,args){
 function run(fn,ok,fail,...args){
  if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL)){fail(new Error("API_URL belum diisi. Edit file config.js lalu tempel URL aplikasi web Apps Script."));return}
  if(!store.get("pbjt_code")){showLogin();return}
- (fn==="updateStatus"?apiQueued:api)(fn,args).then(ok).catch(err=>{
+ (fn==="updateStatus"||fn==="updateCompliance"?apiQueued:api)(fn,args).then(ok).catch(err=>{
   if(err.auth){store.del("pbjt_code");pending=0;showLogin(err.message);return}
   fail(err);
  });
@@ -362,7 +362,9 @@ function rowHtml(r){
   <td>${esc(r.no)}</td>
   <td class="name"><a data-detail="${esc(r.no)}">${esc(r.nama)}</a>${cat?' <span class="note-ico" title="'+esc(cat)+'">📝</span>':""}</td>
   <td>${esc(r.jenis)}</td><td class="address">${esc(r.alamat)}</td><td>${esc(r.npwpd)}</td>
-  <td><span class="tag ${kpCls(kp(r))}">${esc(kp(r))}</span></td>
+  <td>${i>=0
+   ?`<select aria-label="Ubah status kepatuhan ${esc(r.nama)} bulan ${esc($("filterBulan").value)}" data-kp-no="${esc(r.no)}" class="tag ${kpCls(kp(r))}">${["SUDAH LAPOR","BELUM LAPOR","BELUM AKTIF"].map(o=>`<option value="${o}" ${o===kp(r)?"selected":""}>${o}</option>`).join("")}</select>`
+   :`<span class="tag ${kpCls(kp(r))}">${esc(kp(r))}</span>`}</td>
   <td>${kom}</td></tr>`;
 }
 function render(){
@@ -385,7 +387,28 @@ function save(no,bulan,status,catatan,done){
   setSync("err","Gagal menyimpan");alert("Perubahan gagal disimpan: "+(err.message||err));if(done)done(false);
  },no,bulan,status,catatan);
 }
-$("tbody").addEventListener("change",e=>{if(e.target.matches("select[data-no]"))save(e.target.dataset.no,$("filterBulan").value,e.target.value)});
+// Ubah status kepatuhan secara manual untuk wajib pajak dan bulan terpilih.
+function saveCompliance(no,bulan,status){
+ const i=MONTHS.indexOf(bulan),r=byNo[no];
+ if(!r||i<0)return;
+ const previous=r.bulan[i];
+ r.bulan[i]=status;
+ pending++;setSync("","Menyimpan status kepatuhan ke Google Sheet…");render();
+ run("updateCompliance",res=>{
+  pending--;
+  if(res&&res.diperbarui)r.upd[i]=res.diperbarui;
+  render();
+  setSync(pending?"":"ok",pending?"Menyimpan…":"Status kepatuhan tersimpan · "+bulan);
+ },err=>{
+  pending--;r.bulan[i]=previous;render();
+  setSync("err","Gagal menyimpan status kepatuhan");
+  alert("Status kepatuhan gagal disimpan: "+(err.message||err)+"\\nPastikan Apps Script sudah mendukung aksi updateCompliance.");
+ },no,bulan,status);
+}
+$("tbody").addEventListener("change",e=>{
+ if(e.target.matches("select[data-no]"))save(e.target.dataset.no,$("filterBulan").value,e.target.value);
+ if(e.target.matches("select[data-kp-no]"))saveCompliance(e.target.dataset.kpNo,$("filterBulan").value,e.target.value);
+});
 $("tbody").addEventListener("click",e=>{const a=e.target.closest("[data-detail]");if(a)openDetail(a.dataset.detail)});
 function fillModalMonth(){
  const i=MONTHS.indexOf($("mBulan").value),r=byNo[current];
